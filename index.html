@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book My Journey — Intercity Bus Tickets</title>
+<meta name="description" content="Book intercity bus tickets with live seat comfort maps, fare splitting, and real boarding-point ETAs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Animated highway background, fixed behind all content -->
+<div class="highway" aria-hidden="true">
+  <svg class="highway__svg" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="skyFade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0B1E3D"/>
+        <stop offset="1" stop-color="#142a4f"/>
+      </linearGradient>
+    </defs>
+    <rect width="1440" height="400" fill="url(#skyFade)"/>
+    <!-- distant hill silhouettes -->
+    <path class="hill hill--back" d="M0,260 Q200,210 420,250 T820,235 T1240,255 T1440,240 V400 H0 Z"/>
+    <path class="hill hill--front" d="M0,300 Q260,260 540,295 T980,280 T1440,300 V400 H0 Z"/>
+    <!-- road -->
+    <g class="road">
+      <rect x="0" y="320" width="1440" height="80" fill="#14213a"/>
+      <rect x="0" y="320" width="1440" height="6" fill="#1f2f50"/>
+      <g class="road__dashes">
+        <rect x="0" y="357" width="60" height="6" rx="3"/>
+        <rect x="120" y="357" width="60" height="6" rx="3"/>
+        <rect x="240" y="357" width="60" height="6" rx="3"/>
+        <rect x="360" y="357" width="60" height="6" rx="3"/>
+        <rect x="480" y="357" width="60" height="6" rx="3"/>
+        <rect x="600" y="357" width="60" height="6" rx="3"/>
+        <rect x="720" y="357" width="60" height="6" rx="3"/>
+        <rect x="840" y="357" width="60" height="6" rx="3"/>
+        <rect x="960" y="357" width="60" height="6" rx="3"/>
+        <rect x="1080" y="357" width="60" height="6" rx="3"/>
+        <rect x="1200" y="357" width="60" height="6" rx="3"/>
+        <rect x="1320" y="357" width="60" height="6" rx="3"/>
+        <rect x="1440" y="357" width="60" height="6" rx="3"/>
+        <rect x="1560" y="357" width="60" height="6" rx="3"/>
+      </g>
+    </g>
+    <!-- traveling bus (3D-shaded) -->
+    <g class="bus" transform="translate(-300,290)">
+      <g class="bus__bounce">
+        <defs>
+          <linearGradient id="busBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff8a64"/>
+            <stop offset=".4" stop-color="#FF5A36"/>
+            <stop offset="1" stop-color="#d8431f"/>
+          </linearGradient>
+          <linearGradient id="busRoof" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffb199"/>
+            <stop offset="1" stop-color="#FF7A52"/>
+          </linearGradient>
+          <linearGradient id="busGlass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3a5a8f"/>
+            <stop offset="1" stop-color="#0B1E3D"/>
+          </linearGradient>
+          <radialGradient id="wheelShine" cx=".35" cy=".35" r=".7">
+            <stop offset="0" stop-color="#5a6b8c"/>
+            <stop offset="1" stop-color="#0B1E3D"/>
+          </radialGradient>
+          <linearGradient id="busShadowGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#000" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#000" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#000" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- ground shadow -->
+        <ellipse cx="120" cy="98" rx="125" ry="10" fill="url(#busShadowGrad)"/>
+
+        <!-- main body with depth -->
+        <rect x="0" y="6" width="240" height="80" rx="16" fill="url(#busBody)"/>
+        <rect x="0" y="6" width="240" height="26" rx="16" fill="url(#busRoof)"/>
+        <!-- side skirt shading for 3D feel -->
+        <rect x="0" y="70" width="240" height="16" rx="8" fill="#0B1E3D" opacity=".25"/>
+        <!-- subtle top highlight -->
+        <rect x="6" y="8" width="228" height="4" rx="2" fill="#fff" opacity=".35"/>
+
+        <!-- windows -->
+        <rect x="14" y="38" width="36" height="28" rx="5" fill="url(#busGlass)"/>
+        <rect x="58" y="38" width="36" height="28" rx="5" fill="url(#busGlass)"/>
+        <rect x="102" y="38" width="36" height="28" rx="5" fill="url(#busGlass)"/>
+        <rect x="146" y="38" width="36" height="28" rx="5" fill="url(#busGlass)"/>
+        <!-- window glints -->
+        <rect x="17" y="40" width="10" height="6" rx="2" fill="#fff" opacity=".3"/>
+        <rect x="61" y="40" width="10" height="6" rx="2" fill="#fff" opacity=".3"/>
+        <rect x="105" y="40" width="10" height="6" rx="2" fill="#fff" opacity=".3"/>
+        <rect x="149" y="40" width="10" height="6" rx="2" fill="#fff" opacity=".3"/>
+
+        <!-- windshield + livery badge -->
+        <rect x="196" y="14" width="34" height="56" rx="6" fill="url(#busGlass)"/>
+        <text x="213" y="46" font-family="Space Grotesk" font-size="13" font-weight="700" fill="#FFC857" text-anchor="middle">BMJ</text>
+
+        <!-- racing stripe -->
+        <rect x="0" y="68" width="240" height="5" fill="#FFC857"/>
+
+        <!-- wheels with depth -->
+        <circle cx="46" cy="88" r="17" fill="url(#wheelShine)"/>
+        <circle cx="46" cy="88" r="7" fill="#8b97b3"/>
+        <circle cx="188" cy="88" r="17" fill="url(#wheelShine)"/>
+        <circle cx="188" cy="88" r="7" fill="#8b97b3"/>
+
+        <!-- headlamp -->
+        <rect x="-6" y="48" width="9" height="11" rx="3" fill="#FFC857"/>
+        <rect x="-6" y="62" width="9" height="7" rx="2" fill="#FF5A36"/>
+      </g>
+    </g>
+  </svg>
+</div>
+<div class="highway__fade" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#top">
+      <img class="brand__logo" src="logo.png" alt="Book My Journey logo" width="42" height="42">
+      <span class="brand__name">Book My <span class="brand__name--accent">Journey</span></span>
+    </a>
+    <nav class="primary-nav" aria-label="Primary">
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="navList" class="nav-list">
+        <li><a href="#search" data-nav="search">Find buses</a></li>
+        <li><a href="#myTickets" data-nav="myTickets">My tickets</a></li>
+        <li><a href="#routes" data-nav="routes">Popular routes</a></li>
+        <li><a href="#track" data-nav="track">Live track</a></li>
+        <li><a href="#features" data-nav="features">Why us</a></li>
+      </ul>
+      <span class="nav-glass" id="navGlass" aria-hidden="true"></span>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" id="hero">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Island-wide · 320+ routes · 24×7 boarding desk</p>
+      <h1 class="hero__title">
+        <span class="reveal-word">Your</span>
+        <span class="reveal-word">seat</span>
+        <span class="reveal-word">on</span>
+        <span class="reveal-word">the</span>
+        <span class="reveal-word reveal-word--accent">next</span>
+        <span class="reveal-word reveal-word--accent">bus</span>
+        <span class="reveal-word">out.</span>
+      </h1>
+      <p class="hero__sub">Compare operators, see the actual seat you're getting, and split the fare before you even board.</p>
+    </div>
+  </section>
+
+  <section class="search-card-section" id="search">
+    <div class="wrap">
+      <form class="ticket-search" id="searchForm" novalidate>
+        <div class="ticket-search__row">
+          <div class="field">
+            <label for="fromCity">From</label>
+            <input id="fromCity" name="fromCity" type="text" placeholder="Colombo" autocomplete="off" required>
+          </div>
+          <button type="button" class="swap-btn" id="swapBtn" aria-label="Swap cities">⇄</button>
+          <div class="field">
+            <label for="toCity">To</label>
+            <input id="toCity" name="toCity" type="text" placeholder="Kandy" autocomplete="off" required>
+          </div>
+          <div class="field field--date">
+            <label for="travelDate">Date</label>
+            <input id="travelDate" name="travelDate" type="date" required>
+          </div>
+          <button type="submit" class="search-btn">
+            <span>Search buses</span>
+          </button>
+        </div>
+      </form>
+      <p class="ticket-search__hint" id="searchHint" role="status"></p>
+    </div>
+  </section>
+
+  <section class="results" id="results" hidden>
+    <div class="wrap">
+      <div class="results__head">
+        <h2 id="resultsTitle">Buses for your route</h2>
+        <div class="results__sort">
+          <label for="sortBy">Sort by</label>
+          <select id="sortBy">
+            <option value="departure">Earliest departure</option>
+            <option value="price">Lowest fare</option>
+            <option value="sleep">Best comfort score</option>
+            <option value="eco">Most eco-friendly</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter buses by class">
+        <button type="button" class="filter-chip is-active" data-filter="all">All classes</button>
+        <button type="button" class="filter-chip" data-filter="super-luxury">Super Luxury</button>
+        <button type="button" class="filter-chip" data-filter="luxury">Luxury</button>
+        <button type="button" class="filter-chip" data-filter="semi-luxury">Semi-Luxury</button>
+        <button type="button" class="filter-chip" data-filter="normal">Normal</button>
+        <span class="filter-divider"></span>
+        <button type="button" class="filter-chip" data-filter="ac">AC only</button>
+        <button type="button" class="filter-chip" data-filter="non-ac">Non-AC</button>
+      </div>
+
+      <ul class="bus-list" id="busList" aria-label="Available buses"></ul>
+      <p class="filter-empty" id="filterEmpty" hidden>No buses match these filters. Try clearing one.</p>
+    </div>
+  </section>
+
+  <section class="seat-section" id="seatSection" hidden>
+    <div class="wrap">
+      <div class="seat-panel">
+        <div class="seat-panel__map">
+          <h2 id="seatBusName">Select your seat</h2>
+          <p class="seat-panel__legend">
+            <span><i class="dot dot--good"></i> Smooth ride</span>
+            <span><i class="dot dot--mid"></i> Near wheel arch</span>
+            <span><i class="dot dot--vent"></i> AC vent above</span>
+            <span><i class="dot dot--taken"></i> Booked</span>
+          </p>
+          <div class="bus-deck" id="busDeck" role="group" aria-label="Seat map"></div>
+          <p class="seat-panel__note">Seats are numbered 01–51, counter-style — tap one to see its comfort score: engine vibration, AC airflow, and window glare, modeled from the real operator floor plan.</p>
+        </div>
+
+        <aside class="fare-split" id="fareSplit">
+          <h3>Split this fare</h3>
+          <p class="fare-split__sub">Traveling with friends? Divide the cost and send each person their share.</p>
+          <div class="fare-split__total">
+            <span>Fare per seat</span>
+            <strong id="farePerSeat">Rs. 0</strong>
+          </div>
+          <div class="field">
+            <label for="splitCount">Split between</label>
+            <div class="stepper">
+              <button type="button" id="splitMinus" aria-label="Decrease people">−</button>
+              <output id="splitCount">1</output>
+              <button type="button" id="splitPlus" aria-label="Increase people">+</button>
+            </div>
+          </div>
+          <ul class="fare-split__breakdown" id="splitBreakdown"></ul>
+          <button class="primary-btn" id="confirmSeatBtn" type="button">Continue to payment</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="payment-section" id="paymentSection" hidden>
+    <div class="wrap">
+      <div class="payment-panel">
+        <div class="payment-panel__main">
+          <h2>Complete your payment</h2>
+          <p class="payment-panel__sub" id="paymentSummary">Seat — · Rs. 0</p>
+
+          <div class="pay-tabs" role="tablist" aria-label="Payment method">
+            <button type="button" class="pay-tab is-active" role="tab" aria-selected="true" data-method="card">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="2" y="5" width="16" height="12" rx="2"/><path d="M2 9h16"/><path d="M6 13h3"/></svg>
+              Card
+            </button>
+            <button type="button" class="pay-tab" role="tab" aria-selected="false" data-method="bank">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 18h14M3 9h14M5 9V18M9 9V18M15 9V18M10 3l7 6H3z"/></svg>
+              Bank App
+            </button>
+            <button type="button" class="pay-tab" role="tab" aria-selected="false" data-method="ezcash">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="5" y="2" width="10" height="16" rx="2"/><path d="M8 5h4M10 15v.01"/></svg>
+              eZ Cash
+            </button>
+          </div>
+
+          <form class="pay-form" id="payForm">
+            <div class="pay-method" data-method-panel="card">
+              <div class="field">
+                <label for="cardNumber">Card number</label>
+                <input id="cardNumber" type="text" inputmode="numeric" placeholder="4533 0000 0000 1234" maxlength="19">
+              </div>
+              <div class="pay-form__row">
+                <div class="field">
+                  <label for="cardExpiry">Expiry</label>
+                  <input id="cardExpiry" type="text" placeholder="MM/YY" maxlength="5">
+                </div>
+                <div class="field">
+                  <label for="cardCvv">CVV</label>
+                  <input id="cardCvv" type="text" inputmode="numeric" placeholder="123" maxlength="3">
+                </div>
+              </div>
+              <div class="field">
+                <label for="cardName">Name on card</label>
+                <input id="cardName" type="text" placeholder="A. Perera">
+              </div>
+            </div>
+
+            <div class="pay-method" data-method-panel="bank" hidden>
+              <p class="pay-method__hint">Select your bank — we'll redirect you to its app to approve the payment.</p>
+              <div class="bank-grid">
+                <button type="button" class="bank-chip is-active">Commercial Bank</button>
+                <button type="button" class="bank-chip">Sampath Bank</button>
+                <button type="button" class="bank-chip">HNB</button>
+                <button type="button" class="bank-chip">BOC</button>
+              </div>
+            </div>
+
+            <div class="pay-method" data-method-panel="ezcash" hidden>
+              <div class="field">
+                <label for="ezMobile">Mobile number</label>
+                <input id="ezMobile" type="tel" placeholder="07X XXX XXXX" maxlength="10">
+              </div>
+              <p class="pay-method__hint">You'll get a USSD prompt on this number to confirm.</p>
+            </div>
+
+            <button class="primary-btn" type="submit">Pay &amp; confirm booking</button>
+          </form>
+
+          <p class="pay-result" id="payResult" role="status"></p>
+        </div>
+
+        <aside class="payment-panel__receipt">
+          <h3>Receipt preview</h3>
+          <div class="receipt-card">
+            <p class="receipt-card__row"><span>Operator</span><strong id="receiptOperator">—</strong></p>
+            <p class="receipt-card__row"><span>Seat</span><strong id="receiptSeat">—</strong></p>
+            <p class="receipt-card__row"><span>Route</span><strong id="receiptRoute">—</strong></p>
+            <p class="receipt-card__row"><span>Riders</span><strong id="receiptRiders">1</strong></p>
+            <p class="receipt-card__row receipt-card__row--total"><span>Total</span><strong id="receiptTotal">Rs. 0</strong></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="tickets-section" id="myTickets">
+    <div class="wrap">
+      <p class="eyebrow">Your bookings</p>
+      <h2 class="section-title">My tickets</h2>
+      <ul class="ticket-list" id="ticketList" aria-label="Your booked tickets"></ul>
+      <p class="ticket-empty" id="ticketEmpty">No tickets yet — book a seat above and it'll show up here.</p>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="wrap">
+      <p class="eyebrow">Built differently</p>
+      <h2 class="section-title">Things no other ticket app shows you</h2>
+      <div class="feature-grid">
+
+        <article class="feature-card">
+          <div class="feature-card__icon" aria-hidden="true">
+            <!-- Seat / heatmap icon -->
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="8" width="14" height="16" rx="3"/>
+              <path d="M8 24 v4 a2 2 0 0 0 2 2 h10 a2 2 0 0 0 2-2 v-4"/>
+              <path d="M22 18 h6 a2 2 0 0 1 2 2 v8 a2 2 0 0 1-2 2 h-2"/>
+              <circle cx="31" cy="12" r="4" stroke-dasharray="2 2"/>
+              <path d="M29 12 h4 M31 10 v4"/>
+            </svg>
+          </div>
+          <h3>Seat Comfort Heatmap</h3>
+          <p>Every seat rated for engine vibration, wheel-arch knee room, and AC vent draft — pulled from the bus's real floor plan, not a generic grid.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-card__icon" aria-hidden="true">
+            <!-- Score / gauge icon -->
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 28 A14 14 0 0 1 32 28"/>
+              <path d="M20 28 L26 16"/>
+              <circle cx="20" cy="28" r="2.5" fill="currentColor" stroke="none"/>
+              <path d="M11 24 l1.5 1" /><path d="M29 24 l-1.5 1" />
+              <path d="M14 18 l1 1.5" /><path d="M26 18 l-1 1.5" />
+            </svg>
+          </div>
+          <h3>Long-Haul Comfort Score</h3>
+          <p>A 0–10 score per operator based on suspension type, halt frequency, and seat recline — built for the early-morning Jaffna and Trinco runs where comfort actually matters.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-card__icon" aria-hidden="true">
+            <!-- Split / share icon -->
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="10" cy="20" r="4"/>
+              <circle cx="32" cy="10" r="4"/>
+              <circle cx="32" cy="30" r="4"/>
+              <path d="M14 20 Q20 10 28 10"/>
+              <path d="M14 20 Q20 30 28 30"/>
+            </svg>
+          </div>
+          <h3>Split Fare With Friends</h3>
+          <p>Divide one booking across riders and send each person their own payment link — no spreadsheet, no "I'll pay you back."</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-card__icon" aria-hidden="true">
+            <!-- Location / ETA pin icon -->
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 6 a10 10 0 0 1 0 20 C20 26 12 18 12 14 a8 8 0 0 1 8-8z"/>
+              <circle cx="20" cy="15" r="3"/>
+              <path d="M12 32 h16"/>
+              <path d="M16 32 l-2 4 M24 32 l2 4"/>
+            </svg>
+          </div>
+          <h3>Live Boarding ETA</h3>
+          <p>Real countdown to your boarding point, not just a scheduled time — adjusts as the bus reports its position en route.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-card__icon" aria-hidden="true">
+            <!-- Leaf / eco icon -->
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 32 C10 20 14 8 32 8 C32 26 20 32 10 32z"/>
+              <path d="M10 32 L20 20"/>
+            </svg>
+          </div>
+          <h3>CO₂ Saved Counter</h3>
+          <p>See exactly how much carbon you saved versus driving solo, with a running total across all your trips.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-card__icon" aria-hidden="true">
+            <!-- Headphones icon -->
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 22 v-4 a10 10 0 0 1 20 0 v4"/>
+              <rect x="7" y="22" width="6" height="10" rx="3"/>
+              <rect x="27" y="22" width="6" height="10" rx="3"/>
+            </svg>
+          </div>
+          <h3>Journey Soundscape</h3>
+          <p>A playlist length matched to your exact travel time, tuned to departure hour — calm for night buses, upbeat for morning runs.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="routes" id="routes">
+    <div class="wrap">
+      <p class="eyebrow">Frequently booked</p>
+      <h2 class="section-title">Popular routes this week</h2>
+      <div class="route-strip" id="routeStrip"></div>
+    </div>
+  </section>
+
+  <section class="track" id="track">
+    <div class="wrap track__inner">
+      <div class="track__copy">
+        <p class="eyebrow">Already booked?</p>
+        <h2 class="section-title">Watch your bus arrive, live</h2>
+        <p>Drop in your ticket code and we'll show the bus moving toward your boarding point in real time, with an ETA that updates as traffic changes.</p>
+        <form class="track-form" id="trackForm">
+          <label for="ticketCode" class="sr-only">Ticket code</label>
+          <input id="ticketCode" type="text" placeholder="e.g. BMJ-7421-XQ" autocomplete="off">
+          <button type="submit" class="primary-btn">Track bus</button>
+        </form>
+        <p class="track__result" id="trackResult" role="status"></p>
+      </div>
+      <div class="track__visual" aria-hidden="true">
+        <div class="mini-road">
+          <div class="mini-road__bus" id="miniBus">🚌</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="modal-overlay" id="cancelModal" hidden>
+  <div class="modal-card" role="alertdialog" aria-labelledby="cancelModalTitle" aria-describedby="cancelModalText">
+    <h3 id="cancelModalTitle">Cancel this ticket?</h3>
+    <p id="cancelModalText">Cancel this ticket?</p>
+    <div class="modal-card__actions">
+      <button type="button" class="modal-btn modal-btn--ghost" id="cancelModalDismiss">Keep ticket</button>
+      <button type="button" class="modal-btn modal-btn--danger" id="cancelModalConfirm">Cancel ticket</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer__top">
+    <div class="footer__brand">
+      <img class="brand__logo" src="logo.png" alt="Book My Journey logo" width="48" height="48">
+      <div>
+        <p class="footer__brand-name">Book My <span style="color:var(--amber)">Journey</span></p>
+        <p class="footer__tagline">Travel Smart. Book Easy.</p>
+      </div>
+    </div>
+
+    <nav class="footer__col" aria-label="Quick links">
+      <p class="footer__col-title">Quick links</p>
+      <a href="#search">Find buses</a>
+      <a href="#routes">Popular routes</a>
+      <a href="#track">Live track</a>
+      <a href="#myTickets">My tickets</a>
+    </nav>
+
+    <div class="footer__col">
+      <p class="footer__col-title">Get in touch</p>
+      <a href="tel:+94761234567">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M3 4a1 1 0 0 1 1-1h2.5l1 3-1.5 1.5a11 11 0 0 0 4.5 4.5L12 10.5l3 1V14a1 1 0 0 1-1 1C7 15 3 9 3 4z"/></svg>
+        +94 76 123 4567
+      </a>
+      <a href="mailto:decodelabs.tech@gmail.com">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><rect x="2" y="4" width="16" height="13" rx="2"/><path d="M2 7l8 5 8-5"/></svg>
+        decodelabs.tech@gmail.com
+      </a>
+      <span>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M10 2a6 6 0 0 1 0 12C10 14 4 9 4 7a6 6 0 0 1 6-5z"/><circle cx="10" cy="7" r="2"/></svg>
+        Colombo, Sri Lanka
+      </span>
+    </div>
+  </div>
+  <div class="wrap footer__bottom">
+    <p class="footer__legal">© 2026 Book My Journey. All seats reserved.</p>
+    <p class="footer__legal footer__legal--muted">Built for the island's roads, not borrowed from anywhere else's.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
